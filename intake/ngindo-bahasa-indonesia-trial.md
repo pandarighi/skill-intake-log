@@ -60,45 +60,62 @@ persetujuan install dan bukan persetujuan menjalankan kode Ngindo.
 - Scan subset 30 file: skor 0/100, LOW, SAFE, temuan maksimum NONE,
   0 temuan, cakupan 100 persen, 30/30 terinspeksi penuh, analisis lengkap,
   exit 0.
-- Scan ulang draft adaptasi orisinal 2 file: skor 0/100, LOW, SAFE, temuan
+- Scan draft adaptasi versi 1 (2 file, sudah digantikan versi 2): skor 0/100, LOW, SAFE, temuan
   maksimum NONE, 0 temuan, cakupan 100 persen, 2/2 terinspeksi penuh,
   analisis lengkap, exit 0.
+- Scan draft adaptasi versi 2 (7 file): BELUM DIJALANKAN. Hasil scan versi 1
+  tidak berlaku untuk versi 2.
 - Ambang merah owner adalah CRITICAL/HIGH, analisis tidak lengkap, atau
-  scan gagal. Kedua scan tidak melewati ambang itu. Scan adalah bukti,
+  scan gagal. Kedua scan yang sudah dijalankan tidak
+  melewati ambang itu. Scan adalah bukti,
   bukan vonis aman.
 
 ## Draft adaptasi yang diputuskan
 
-Draft orisinal `bahasa-indonesia-arighi` di staging lokal, belum terinstall,
-ditulis ulang untuk Arighi dan bukan salinan teks Ngindo. Hash SHA-256:
+Draft `bahasa-indonesia-arighi` versi 2, belum terinstall. Versi ini
+menggantikan versi 1 (`SKILL.md` `cd1e2887ae5b5eb0417812069335662360abd356b33b1586c7984bb51692cdb1`,
+`SOURCE.md` `2c44a2e588ffc8060ccff87605c175d3acf6b016eda9ca8e86b02a7f4ece7067`).
+Hash SHA-256 versi 2, 7 file:
 
-- `SKILL.md` `cd1e2887ae5b5eb0417812069335662360abd356b33b1586c7984bb51692cdb1`
-- `SOURCE.md` `2c44a2e588ffc8060ccff87605c175d3acf6b016eda9ca8e86b02a7f4ece7067`
+```text
+395c90845672c200e16d45da848901e750d85a7555f0aecb1bd2b57dabb25739  ./LICENSE-NGINDO
+ee6d62784e702cd035e9b6d5f6e71b1fde42a600440acffeff918bbe623d4e2d  ./SKILL.md
+0f451c50dbc6933f11be7890a30b54498bd487242c7d026a5affd8219a434df0  ./SOURCE.md
+656b8e4581ea76855577f7f121b2092958acaf9762141cb56a672fba64d7deb3  ./rujukan/bocil-kepo.md
+fd83a79349ad8dd2cb74abfc58ccf3f621b44503bbda1ae45d1241a1f075c4c1  ./rujukan/dokumen-kerja.md
+4b11768078528a22e6a084eb4a8979c6485884432ba0910d3fb6ec3be79b695e  ./rujukan/ejaan.md
+1e41b20e5832facbfc14ead1ff0aba16a82fc84ef500a22dbbf2df58061f2e7d  ./rujukan/glosarium.md
+```
 
-Isi draft: pemilihan register menurut penerima dan tujuan, mode eksplisit
-owner mengalahkan otomatis, konflik mode dimenangkan pilihan terakhir,
-menjaga fakta, angka, negasi, syarat, dan kewajiban, tidak menyanggupi hal
-yang belum diputuskan owner saat menulis atas namanya, hasil siap pakai
-tanpa pengantar bertele-tele, dan cek akhir sebagai penerima.
+Teks ditulis ulang untuk owner. Sebagian aturan dan daftar kata baku
+mengikuti pola Ngindo, dan lisensi MIT asal disertakan di `LICENSE-NGINDO`.
 
-Mode inti: developer, professional, sopan, kbbi. Mode pendukung terbatas:
-slow, jualan, storytelling, academic. Mode jakarta, jaksel, gaul, dan
-humor hanya atas permintaan eksplisit owner. Mode custom hanya dari contoh
-tulisan owner sendiri atau dengan izin tertulis pemilik gaya.
+Perubahan dari versi 1:
 
-Aturan keras owner berada di atas semua mode: tidak pernah tanda pisah
-panjang dalam tulisan apa pun, bahasa mengikuti bahasa owner, kata kasar
-hanya atas permintaan eksplisit owner, rujukan bahasa daerah yang belum
-terverifikasi dilabeli belum terverifikasi dan tidak jadi dasar jawaban
-pasti, Bocil Kepo bukan konten anak, caption dan publikasi tetap
-persetujuan per posting dengan media, caption persis, akun, waktu WIB, dan
-status label AI, serta tidak mengarang pengalaman, data, atau sumber.
+- pemicu dipersempit ke teks yang akan dipakai atau dikirim;
+- bahasa penjelasan dibedakan dari bahasa hasil, supaya terjemahan jelas;
+- ditambah rujukan dokumen kerja, glosarium, ejaan, dan contoh;
+- aturan khusus Bocil Kepo dipindah ke file rujukan, isinya tetap;
+- ditambah larangan menyisipkan data klien, data nasabah, kredensial, atau
+  alamat sistem internal.
+
+Mode inti, mode pendukung, dan mode yang hanya aktif atas permintaan
+eksplisit tidak berubah. Aturan keras owner tetap berada di atas semua mode.
 
 Rollback trial adalah menghapus folder skill hasil install.
 
+## Syarat sebelum merge
+
+- [ ] Scan SkillSpector versi 2 selesai, analisis lengkap, di bawah ambang merah.
+- [ ] Owner sudah memeriksa glosarium dan struktur dokumen kerja.
+- [ ] 15 kasus uji sudah dijalankan dengan dan tanpa skill.
+
+Bila ada file yang berubah saat pemeriksaan, hash di atas harus diperbarui
+dan scan diulang.
+
 ## Keputusan
 
-Owner merge PR ini = persetujuan install trial draft adaptasi ter-hash di
-atas saja, dengan batas dan aturan keras di dalamnya. Tidak merge = tidak
-install. Merge tidak menyetujui adopsi subset Ngindo apa adanya, installer
+Owner merge PR ini = persetujuan install trial draft versi 2 ter-hash di atas
+saja, dengan batas dan aturan keras di dalamnya. Tidak merge = tidak install.
+Merge tidak menyetujui versi 1, adopsi subset Ngindo apa adanya, installer
 repo sumber, atau perubahan gaya bicara di luar draft trial ini.
